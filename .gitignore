@@ -1,0 +1,15 @@
+# Swift Package Manager and Xcode build output
+.build/
+.swiftpm/
+DerivedData/
+build/
+
+# Xcode user-specific settings
+xcuserdata/
+*.xcuserstate
+
+# macOS metadata
+.DS_Store
+
+# Local recording without redistribution permission
+/Solat/Resources/AdhanMadinah.caf

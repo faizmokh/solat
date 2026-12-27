@@ -1,0 +1,1524 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ for zone %@, updated %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ for zone %2$@, updated %3$@"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ untuk zon %2$@, dikemas kini %3$@"
+          }
+        }
+      }
+    },
+    "%@ in %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ in %2$@"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ dalam %2$@"
+          }
+        }
+      }
+    },
+    "%@ in %lld minutes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ in %2$lld minutes"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ dalam %2$lld minit"
+          }
+        }
+      }
+    },
+    "%@ timetable for %@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ timetable for %2$@, %3$@"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jadual waktu %1$@ untuk %2$@, %3$@"
+          }
+        }
+      }
+    },
+    "%@ timetable for %@, updated %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ timetable for %2$@, updated %3$@"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jadual waktu %1$@ untuk %2$@, dikemas kini %3$@"
+          }
+        }
+      }
+    },
+    "%@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@, not published yet" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, belum diterbitkan"
+          }
+        }
+      }
+    },
+    "%lld minutes" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld minit"
+          }
+        }
+      }
+    },
+    "%lld minutes before prayer" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld minit sebelum solat"
+          }
+        }
+      }
+    },
+    "12-hour" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "12 jam"
+          }
+        }
+      }
+    },
+    "24-hour" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24 jam"
+          }
+        }
+      }
+    },
+    "Abbreviation and countdown" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Singkatan dan kira detik"
+          }
+        }
+      }
+    },
+    "Abbreviation and time" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Singkatan dan waktu"
+          }
+        }
+      }
+    },
+    "Adaptive" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adaptif"
+          }
+        }
+      }
+    },
+    "Adhan (Madinah)" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Azan (Madinah)"
+          }
+        }
+      }
+    },
+    "Allow location access for Solat in System Settings > Privacy & Security > Location Services." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benarkan akses lokasi untuk Solat di Tetapan Sistem > Privasi & Keselamatan > Perkhidmatan Lokasi."
+          }
+        }
+      }
+    },
+    "Allow Solat in System Settings to open it at login." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benarkan Solat dalam Tetapan Sistem untuk membukanya semasa log masuk."
+          }
+        }
+      }
+    },
+    "Asar" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asar"
+          }
+        }
+      }
+    },
+    "ASR" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ASR"
+          }
+        }
+      }
+    },
+    "Asr" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asar"
+          }
+        }
+      }
+    },
+    "At this latitude the sun doesn’t rise or set enough today to calculate every prayer." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pada latitud ini, matahari tidak terbit atau terbenam secukupnya hari ini untuk mengira setiap waktu solat."
+          }
+        }
+      }
+    },
+    "By Month" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengikut Bulan"
+          }
+        }
+      }
+    },
+    "By Week" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mengikut Minggu"
+          }
+        }
+      }
+    },
+    "Calculated" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiraan"
+          }
+        }
+      }
+    },
+    "Calculated on this Mac" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dikira pada Mac ini"
+          }
+        }
+      }
+    },
+    "Calculated on this Mac from your coordinates. Works offline anywhere in the world." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dikira pada Mac ini daripada koordinat anda. Berfungsi di luar talian di mana-mana sahaja di dunia."
+          }
+        }
+      }
+    },
+    "Change Location" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tukar Lokasi"
+          }
+        }
+      }
+    },
+    "Check for Updates…" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semak Kemas Kini…"
+          }
+        }
+      }
+    },
+    "City or town" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bandar atau pekan"
+          }
+        }
+      }
+    },
+    "Coordinates" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koordinat"
+          }
+        }
+      }
+    },
+    "Countdown only" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kira detik sahaja"
+          }
+        }
+      }
+    },
+    "Current" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semasa"
+          }
+        }
+      }
+    },
+    "Current Location" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokasi Semasa"
+          }
+        }
+      }
+    },
+    "Current Location looks up the place name with Apple. Timetables are requested by zone only." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokasi Semasa mencari nama tempat melalui Apple. Jadual waktu diminta mengikut zon sahaja."
+          }
+        }
+      }
+    },
+    "Current prayer" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waktu solat semasa"
+          }
+        }
+      }
+    },
+    "DHU" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZUH"
+          }
+        }
+      }
+    },
+    "Dhuhr" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuhur"
+          }
+        }
+      }
+    },
+    "Display" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paparan"
+          }
+        }
+      }
+    },
+    "Egyptian General Authority of Survey" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pihak Berkuasa Ukur Am Mesir"
+          }
+        }
+      }
+    },
+    "FAJ" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SUB"
+          }
+        }
+      }
+    },
+    "Fajr" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subuh"
+          }
+        }
+      }
+    },
+    "General" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umum"
+          }
+        }
+      }
+    },
+    "Go to This Month" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pergi ke Bulan Ini"
+          }
+        }
+      }
+    },
+    "Go to This Week" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pergi ke Minggu Ini"
+          }
+        }
+      }
+    },
+    "Hanafi" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanafi"
+          }
+        }
+      }
+    },
+    "Hijri" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hijrah"
+          }
+        }
+      }
+    },
+    "Icon only" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikon sahaja"
+          }
+        }
+      }
+    },
+    "ISH" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISY"
+          }
+        }
+      }
+    },
+    "Isha" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isyak"
+          }
+        }
+      }
+    },
+    "Islamic Society of North America" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Persatuan Islam Amerika Utara (ISNA)"
+          }
+        }
+      }
+    },
+    "ISY" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISY"
+          }
+        }
+      }
+    },
+    "Isyak" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isyak"
+          }
+        }
+      }
+    },
+    "It’s time for %@" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telah masuk waktu %@"
+          }
+        }
+      }
+    },
+    "JAKIM e-Solat" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JAKIM e-Solat"
+          }
+        }
+      }
+    },
+    "JAKIM times from the Waktu Solat community mirror. Use this if e-Solat is unavailable." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waktu JAKIM daripada salinan komuniti Waktu Solat. Gunakan ini jika e-Solat tidak tersedia."
+          }
+        }
+      }
+    },
+    "JAKIM zone" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zon JAKIM"
+          }
+        }
+      }
+    },
+    "Location" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokasi"
+          }
+        }
+      }
+    },
+    "Location Settings…" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tetapan Lokasi…"
+          }
+        }
+      }
+    },
+    "macOS couldn’t change this setting. Try it in System Settings." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS tidak dapat mengubah tetapan ini. Cuba melalui Tetapan Sistem."
+          }
+        }
+      }
+    },
+    "macOS is blocking notifications from Solat." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS menyekat pemberitahuan daripada Solat."
+          }
+        }
+      }
+    },
+    "MAG" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MAG"
+          }
+        }
+      }
+    },
+    "Maghrib" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maghrib"
+          }
+        }
+      }
+    },
+    "Majlis Ugama Islam Singapura" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Majlis Ugama Islam Singapura"
+          }
+        }
+      }
+    },
+    "Malaysia" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Malaysia"
+          }
+        }
+      }
+    },
+    "Menu Bar" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bar Menu"
+          }
+        }
+      }
+    },
+    "Month" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulan"
+          }
+        }
+      }
+    },
+    "More" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lagi"
+          }
+        }
+      }
+    },
+    "Muslim World League" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liga Dunia Islam"
+          }
+        }
+      }
+    },
+    "Next Month" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulan Seterusnya"
+          }
+        }
+      }
+    },
+    "Next prayer" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solat seterusnya"
+          }
+        }
+      }
+    },
+    "Next prayer, in %@" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solat seterusnya, dalam %@"
+          }
+        }
+      }
+    },
+    "Next Week" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minggu Seterusnya"
+          }
+        }
+      }
+    },
+    "No places found." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiada tempat ditemui."
+          }
+        }
+      }
+    },
+    "None" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiada"
+          }
+        }
+      }
+    },
+    "Notch" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Takuk"
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pemberitahuan"
+          }
+        }
+      }
+    },
+    "Notifications are scheduled up to a week ahead, so they arrive even when Solat isn’t open." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pemberitahuan dijadualkan sehingga seminggu lebih awal, jadi ia tetap muncul walaupun Solat tidak dibuka."
+          }
+        }
+      }
+    },
+    "now" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sekarang"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mati"
+          }
+        }
+      }
+    },
+    "Official JAKIM times for your Malaysian zone. Each month is downloaded once, then works offline." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waktu rasmi JAKIM untuk zon anda di Malaysia. Setiap bulan dimuat turun sekali, kemudian berfungsi di luar talian."
+          }
+        }
+      }
+    },
+    "On a MacBook with a notch, the next prayer appears around it. Point to it to see the day’s times. The menu bar item stays." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pada MacBook yang mempunyai takuk, waktu solat seterusnya dipaparkan di sekelilingnya. Tuding padanya untuk melihat waktu sepanjang hari. Item bar menu dikekalkan."
+          }
+        }
+      }
+    },
+    "Open at login" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka semasa log masuk"
+          }
+        }
+      }
+    },
+    "Open Settings…" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka Tetapan…"
+          }
+        }
+      }
+    },
+    "Open System Settings…" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka Tetapan Sistem…"
+          }
+        }
+      }
+    },
+    "Open Timetable" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buka Jadual Waktu"
+          }
+        }
+      }
+    },
+    "Plays the opening takbirs when a prayer begins. Reminders use the system sound." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memainkan takbir pembukaan apabila masuk waktu solat. Peringatan menggunakan bunyi sistem."
+          }
+        }
+      }
+    },
+    "Prayer and time" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solat dan waktu"
+          }
+        }
+      }
+    },
+    "Prayer notifications" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pemberitahuan solat"
+          }
+        }
+      }
+    },
+    "Prayer times" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waktu solat"
+          }
+        }
+      }
+    },
+    "Prayer Times Unavailable" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waktu Solat Tidak Tersedia"
+          }
+        }
+      }
+    },
+    "Prayers" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waktu solat"
+          }
+        }
+      }
+    },
+    "Previous Month" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulan Sebelumnya"
+          }
+        }
+      }
+    },
+    "Previous Week" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minggu Sebelumnya"
+          }
+        }
+      }
+    },
+    "Quit Solat" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keluar Solat"
+          }
+        }
+      }
+    },
+    "Refresh Prayer Times" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muat Semula Waktu Solat"
+          }
+        }
+      }
+    },
+    "Remind me before" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingatkan saya sebelum"
+          }
+        }
+      }
+    },
+    "Search" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cari"
+          }
+        }
+      }
+    },
+    "Search looks up what you type with Apple." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carian mencari apa yang anda taip melalui Apple."
+          }
+        }
+      }
+    },
+    "Settings…" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tetapan…"
+          }
+        }
+      }
+    },
+    "Settings… (⌘,)" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tetapan… (⌘,)"
+          }
+        }
+      }
+    },
+    "Show" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunjuk"
+          }
+        }
+      }
+    },
+    "Show a Week or a Month" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunjuk Seminggu atau Sebulan"
+          }
+        }
+      }
+    },
+    "Show Hijri date" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunjuk tarikh Hijrah"
+          }
+        }
+      }
+    },
+    "Show in the notch" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tunjuk pada takuk"
+          }
+        }
+      }
+    },
+    "Solat" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solat"
+          }
+        }
+      }
+    },
+    "Solat couldn’t look up prayer times with the current settings." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solat tidak dapat mencari waktu solat dengan tetapan semasa."
+          }
+        }
+      }
+    },
+    "Solat couldn’t reach the timetable service. Check your internet connection and try again." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solat tidak dapat menghubungi perkhidmatan jadual waktu. Semak sambungan internet anda dan cuba lagi."
+          }
+        }
+      }
+    },
+    "Solat couldn’t read its zone map. Reinstalling Solat may fix this." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solat tidak dapat membaca peta zonnya. Memasang semula Solat mungkin menyelesaikannya."
+          }
+        }
+      }
+    },
+    "Solat couldn’t search for places. Check your internet connection and try again." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solat tidak dapat mencari tempat. Semak sambungan internet anda dan cuba lagi."
+          }
+        }
+      }
+    },
+    "Solat is already finding your location." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solat sedang mencari lokasi anda."
+          }
+        }
+      }
+    },
+    "Solat opens in the menu bar only, and keeps the coming week’s notifications scheduled." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solat dibuka di bar menu sahaja dan memastikan pemberitahuan untuk minggu akan datang sentiasa dijadualkan."
+          }
+        }
+      }
+    },
+    "Something went wrong while loading prayer times. Try again." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ralat berlaku semasa memuatkan waktu solat. Cuba lagi."
+          }
+        }
+      }
+    },
+    "Sound" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bunyi"
+          }
+        }
+      }
+    },
+    "Standard (Shafiʿi, Maliki, Hanbali)" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard (Syafii, Maliki, Hanbali)"
+          }
+        }
+      }
+    },
+    "Startup" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permulaan"
+          }
+        }
+      }
+    },
+    "SUB" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SUB"
+          }
+        }
+      }
+    },
+    "Subuh" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subuh"
+          }
+        }
+      }
+    },
+    "Sunrise" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Syuruk"
+          }
+        }
+      }
+    },
+    "Switch to countdown" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tukar kepada kira detik"
+          }
+        }
+      }
+    },
+    "System default" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lalai sistem"
+          }
+        }
+      }
+    },
+    "Syuruk" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Syuruk"
+          }
+        }
+      }
+    },
+    "The downloaded timetable couldn’t be verified. Try again later." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jadual waktu yang dimuat turun tidak dapat disahkan. Cuba lagi nanti."
+          }
+        }
+      }
+    },
+    "The Hijri date is shown beside each day when the timetable publishes it." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarikh Hijrah ditunjukkan di sebelah setiap hari apabila jadual waktu menerbitkannya."
+          }
+        }
+      }
+    },
+    "The saved coordinates aren’t valid. Update your location in Settings." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koordinat yang disimpan tidak sah. Kemas kini lokasi anda dalam Tetapan."
+          }
+        }
+      }
+    },
+    "The timetable service returned an error (%lld). Try again later." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perkhidmatan jadual waktu mengembalikan ralat (%lld). Cuba lagi nanti."
+          }
+        }
+      }
+    },
+    "This location is on the border of zones %@. Choose a nearby place in Settings." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokasi ini berada di sempadan zon %@. Pilih tempat berdekatan dalam Tetapan."
+          }
+        }
+      }
+    },
+    "This location is outside the Malaysian prayer zones. Choose a calculation method in Settings." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokasi ini berada di luar zon waktu solat Malaysia. Pilih kaedah kiraan dalam Tetapan."
+          }
+        }
+      }
+    },
+    "This Month" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bulan Ini"
+          }
+        }
+      }
+    },
+    "This Week" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minggu Ini"
+          }
+        }
+      }
+    },
+    "Time format" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Format masa"
+          }
+        }
+      }
+    },
+    "Time only" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waktu sahaja"
+          }
+        }
+      }
+    },
+    "Time zone" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zon waktu"
+          }
+        }
+      }
+    },
+    "Times for this date haven’t been published yet. Try again later, or choose a calculation method." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waktu untuk tarikh ini belum diterbitkan. Cuba lagi nanti, atau pilih kaedah kiraan."
+          }
+        }
+      }
+    },
+    "Today" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hari Ini"
+          }
+        }
+      }
+    },
+    "Tomorrow" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esok"
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuba Lagi"
+          }
+        }
+      }
+    },
+    "Umm al-Qura University, Makkah" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Universiti Umm al-Qura, Makkah"
+          }
+        }
+      }
+    },
+    "University of Islamic Sciences, Karachi" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Universiti Sains Islam, Karachi"
+          }
+        }
+      }
+    },
+    "Use Current Location" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guna Lokasi Semasa"
+          }
+        }
+      }
+    },
+    "View" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lihat"
+          }
+        }
+      }
+    },
+    "Waktu Solat" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waktu Solat"
+          }
+        }
+      }
+    },
+    "Week" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minggu"
+          }
+        }
+      }
+    },
+    "Your location couldn’t be determined. Try again, or search for a place." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokasi anda tidak dapat ditentukan. Cuba lagi, atau cari tempat."
+          }
+        }
+      }
+    },
+    "ZUH" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZUH"
+          }
+        }
+      }
+    },
+    "Zuhur" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuhur"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -1,0 +1,38 @@
+included:
+  - Solat
+  - Packages/SolatCore/Package.swift
+  - Packages/SolatCore/Sources
+  - Packages/SolatCore/Tests
+excluded:
+  - Packages/SolatCore/.build
+  - DerivedData
+  - build
+
+opt_in_rules:
+  - closure_spacing
+  - contains_over_first_not_nil
+  - empty_count
+  - explicit_init
+  - first_where
+  - modifier_order
+  - prefer_self_in_static_references
+  - redundant_nil_coalescing
+  - sorted_first_last
+  - toggle_bool
+  - unneeded_parentheses_in_closure_argument
+  - vertical_whitespace_closing_braces
+
+disabled_rules:
+  - trailing_comma # SwiftFormat owns trailing commas.
+  - opening_brace # SwiftFormat owns brace placement.
+
+line_length:
+  warning: 120
+  ignores_comments: true
+  ignores_urls: true
+
+identifier_name:
+  excluded: [id, to]
+
+type_body_length:
+  warning: 300

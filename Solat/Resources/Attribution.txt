@@ -1,0 +1,5 @@
+AdhanMadinah.caf
+  Source:   "Adhan Madinah", https://praytimes.org/audio/sunni/Adhan-Madinah.mp3 (downloaded 2026-12-24)
+  Changes:  Cut to the opening takbirs (first 17 seconds), faded out, converted to 16-bit PCM.
+  Licence:  NOT CONFIRMED. PrayTimes.org states no licence for its recordings. Get permission or replace this
+            file before distributing Solat.

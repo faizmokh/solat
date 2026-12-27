@@ -1,0 +1,57 @@
+import Foundation
+import SolatCore
+import SwiftUI
+
+extension FormatStyle where Self == Date.FormatStyle {
+    /// A short time such as "1:15 PM" or "13:15", shown in the schedule's time zone rather than the Mac's.
+    /// `Text` takes the hour cycle and the time zone from the environment instead, even when the style has its own.
+    /// `prayerTimeFormat(for:)` sets both.
+    static func prayerTime(in timeZone: TimeZone) -> Date.FormatStyle {
+        var style = Date.FormatStyle(date: .omitted, time: .shortened)
+        style.timeZone = timeZone
+        return style
+    }
+
+    /// A time without AM or PM, such as "1:15" or "13:15", for places too tight for ``prayerTime(in:)`` where the
+    /// prayer's name says which half of the day it is.
+    static func clockTime(in timeZone: TimeZone) -> Date.FormatStyle {
+        Date.FormatStyle(timeZone: timeZone).hour(.defaultDigits(amPM: .omitted)).minute()
+    }
+
+    static func scheduleDate(in timeZone: TimeZone) -> Date.FormatStyle {
+        var style = Date.FormatStyle(date: .complete, time: .omitted)
+        style.timeZone = timeZone
+        return style
+    }
+}
+
+extension View {
+    /// Shows the dates and times in this view in the prayer location's time zone, on the 12- or 24-hour clock chosen
+    /// in Settings.
+    func prayerTimeFormat(for model: PrayerTimesModel) -> some View {
+        modifier(PrayerTimeFormatModifier(model: model))
+    }
+}
+
+private struct PrayerTimeFormatModifier: ViewModifier {
+    let model: PrayerTimesModel
+    @AppStorage(DefaultsKey.timeFormat) private var timeFormat = TimeFormat.system
+    @Environment(\.locale) private var locale
+
+    func body(content: Content) -> some View {
+        // `transformEnvironment` would leave an inactive window showing the old format until it is focused.
+        content
+            .environment(\.locale, timeFormat.locale(basedOn: locale))
+            .environment(\.timeZone, model.snapshot?.schedule.timeZone ?? model.preferences.scheduleTimeZone)
+    }
+}
+
+extension PrayerSchedule {
+    /// Midday on the schedule's civil date, suitable for formatting the date itself.
+    var middayDate: Date {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        let components = DateComponents(year: date.year, month: date.month, day: date.day, hour: 12)
+        return calendar.date(from: components) ?? dhuhr
+    }
+}

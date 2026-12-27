@@ -1,0 +1,224 @@
+.install,
+.download,
+.command,
+#copy {
+  display: flex;
+  align-items: center;
+}
+.install {
+  margin-left: auto;
+  gap: 12px;
+}
+.command,
+.download {
+  height: 42px;
+  border-radius: 12px;
+}
+.command {
+  position: relative;
+  background: white;
+  border: 1px solid #dce0e4;
+  padding-left: 15px;
+  color: #273237;
+}
+.command code {
+  font:
+    13px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  letter-spacing: -0.025em;
+  font-variant-ligatures: none;
+  user-select: all;
+  -webkit-user-select: all;
+}
+#copy {
+  width: 42px;
+  height: 40px;
+  justify-content: center;
+  cursor: pointer;
+  color: #536467;
+  border-radius: 11px;
+  margin-left: 2px;
+}
+#copy:hover {
+  background: #0c594e0c;
+  color: #07584e;
+}
+#copy .check,
+#copy.copied svg:first-child {
+  display: none;
+}
+#copy.copied .check {
+  display: block;
+  color: #1b937d;
+}
+.command [role="status"]:not(:empty) {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 2;
+  white-space: nowrap;
+  border-radius: 8px;
+  background: #142c28;
+  color: white;
+  font-size: 13px;
+  padding: 7px 11px;
+  box-shadow: 0 2px 10px #0001;
+}
+.download {
+  padding: 0 18px;
+  gap: 8px;
+  background: #07584e;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: -0.015em;
+  font-weight: 560;
+  cursor: pointer;
+  white-space: nowrap;
+  justify-content: center;
+}
+.download:hover {
+  background: #06463f;
+}
+.download:focus-visible {
+  outline: 3px solid #439e88;
+  outline-offset: 3px;
+}
+.install-panel {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  background: white;
+  color: var(--ink);
+  width: min(370px, 93vw);
+  padding: 22px;
+  border: 1px solid #112d2214;
+  border-radius: 20px;
+  box-shadow:
+    0 12px 40px #12221d26,
+    0 2px 6px #15202010;
+}
+.install-panel h2 {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+.install-panel p {
+  font-size: 14px;
+  text-wrap: pretty;
+}
+#availability {
+  display: block;
+  font-size: 13px;
+}
+@media (max-width: 1000px) {
+  .install {
+    gap: 8px;
+  }
+  .command code {
+    font-size: 12px;
+  }
+  .download {
+    padding: 0 13px;
+  }
+  #availability {
+    margin-left: 10px;
+    padding-left: 10px;
+    max-width: 110px;
+  }
+}
+@media (max-width: 900px) {
+  header {
+    height: auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 10px 0;
+    padding: 15px 0;
+  }
+  .install {
+    display: contents;
+  }
+  .command {
+    grid-area: 2/1/3/-1;
+    justify-content: space-between;
+  }
+  .download {
+    grid-area: 1/3;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .brand {
+    font-size: 22px;
+    gap: 7px;
+  }
+  .brand img {
+    width: 30px;
+    height: 30px;
+  }
+  #availability {
+    font-size: 12px;
+    max-width: none;
+  }
+  .command code {
+    font-size: clamp(11px, 3.25vw, 13px);
+  }
+}
+@media (max-width: 395px) {
+  #availability {
+    font-size: 11px;
+    padding: 0;
+    margin: 0 4px;
+    border: 0;
+    text-align: center;
+  }
+  .download {
+    gap: 5px;
+    font-size: 12px;
+    padding: 0 9px;
+  }
+  .command {
+    padding-left: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .download,
+  #copy {
+    transition:
+      transform 160ms ease-out,
+      background-color 160ms,
+      box-shadow 160ms;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 10px #07584e26;
+    }
+  }
+  .download:active,
+  #copy:active {
+    transform: scale(0.97);
+    transition-duration: 70ms;
+  }
+  #copy.copied .check path {
+    stroke-dasharray: 20;
+    animation: draw-check 240ms ease-out;
+  }
+  .command [role="status"]:not(:empty),
+  .install-panel:popover-open {
+    animation: reveal-message 150ms ease-out;
+  }
+}
+@keyframes draw-check {
+  from {
+    stroke-dashoffset: 20;
+  }
+}
+@keyframes reveal-message {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

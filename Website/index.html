@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Solat — Prayer times for Mac</title>
+    <meta
+      name="description"
+      content="See prayer times on your MacBook notch, in the menu bar or in a weekly timetable. Published JAKIM times for Malaysia and calculated times worldwide."
+    />
+    <link rel="icon" href="icon.png" />
+    <link rel="stylesheet" href="notch.css" />
+    <link rel="stylesheet" href="install.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="icon.png" alt="" width="40" height="40" />Solat
+      </div>
+      <span class="tag" id="availability">Coming soon</span>
+      <div class="install">
+        <div class="command">
+          <code>brew install --cask faizmokh/tap/solat</code
+          ><button
+            id="copy"
+            aria-label="Copy Homebrew command"
+            title="Copy command"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <rect x="9" y="9" width="12" height="12" rx="2" />
+              <path
+                d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"
+              />
+            </svg>
+            <svg
+              class="check"
+              width="18"
+              height="18"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M3 10l5 5 9-10" />
+            </svg></button
+          ><span role="status"></span>
+        </div>
+        <button class="download" popovertarget="download-panel">
+          <svg
+            width="16"
+            height="18"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path
+              d="M17 0q0 5-5 6 0-4 5-6M12 7C1 1-1 16 7 23c2 2 4-1 6-1s4 3 6 0q2-2 3-6-7-4-1-9-3-3-9 0"
+            /></svg
+          >Download for Mac
+        </button>
+      </div>
+      <div id="download-panel" class="install-panel" popover>
+        <h2>Solat for Mac is coming soon</h2>
+        <p>
+          The first public download will be available here for macOS 15 or
+          later.
+        </p>
+      </div>
+    </header>
+    <main>
+      <section class="tile skyline">
+        <div class="shot notch">
+          <button aria-label="Enlarge notch timeline" aria-haspopup="dialog">
+            <img
+              class="timeline"
+              alt="Expanded MacBook notch with the Kuala Lumpur timeline from Subuh to Isyak."
+              src="notch.png"
+              width="896"
+              height="352"
+            />
+          </button>
+        </div>
+        <div class="caption">
+          <h1>Prayer times in your notch.</h1>
+          <p>Hover over your MacBook notch to see the day’s timeline.</p>
+        </div>
+      </section>
+      <section class="tile day">
+        <div class="caption">
+          <h2>In the menu bar</h2>
+        </div>
+        <div class="shot menu">
+          <button
+            aria-label="Enlarge menu bar screenshot"
+            aria-haspopup="dialog"
+          >
+            <img
+              class="popup"
+              alt="Kuala Lumpur menu bar popover with the countdown to Asar and today’s prayer times."
+              src="menu.png"
+              width="600"
+              height="546"
+            />
+          </button>
+        </div>
+      </section>
+      <section class="tile week">
+        <div class="caption">
+          <h2>A week at a glance</h2>
+        </div>
+        <div class="shot timetable">
+          <button aria-label="Enlarge weekly timetable" aria-haspopup="dialog">
+            <img
+              alt="JAKIM weekly timetable for Kuala Lumpur, 21–27 December 2026. Asar is highlighted at 4:38 PM."
+              src="timetable.png"
+              width="1404"
+              height="864"
+            />
+          </button>
+        </div>
+      </section>
+      <section class="tile local">
+        <div class="caption">
+          <h2>JAKIM times</h2>
+          <p>Published schedules for Malaysia.</p>
+        </div>
+      </section>
+      <section class="tile reminder">
+        <div class="ring">
+          <svg
+            class="bell"
+            viewBox="0 0 32 32"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M7 15a9 9 0 0 1 18 0q0 5 3 8H4q3-3 3-8M13 27q3 4 6 0M16 3v3M3 10l-1 4M29 10l1 4"
+            />
+          </svg>
+        </div>
+        <div class="caption">
+          <h2>Early reminders</h2>
+          <p>Choose a reminder 5, 10, 15 or 30 minutes before prayer.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Kuala Lumpur · WLY01</span><span>Requires macOS 15 or later</span>
+    </footer>
+    <dialog aria-label="Kuala Lumpur prayer timetable">
+      <div class="close-row">
+        <span>21–27 Dec 2026</span
+        ><button aria-label="Close preview" autofocus>×</button>
+      </div>
+      <div class="enlarged" tabindex="0"></div>
+    </dialog>
+    <script src="notch.js"></script>
+    <script src="install.js"></script>
+  </body>
+</html>

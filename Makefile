@@ -32,7 +32,11 @@ TEAM_ID ?= 96ZJY6AYCD
 
 release-build:
 	$(XCODEBUILD) -configuration Release CODE_SIGN_STYLE=Manual CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO DEVELOPMENT_TEAM=$(TEAM_ID) \
-		CODE_SIGN_IDENTITY="Developer ID Application" OTHER_CODE_SIGN_FLAGS=--timestamp build
+		CODE_SIGN_IDENTITY="Developer ID Application" OTHER_CODE_SIGN_FLAGS=--timestamp \
+		ONLY_ACTIVE_ARCH=NO -archivePath build/Solat.xcarchive archive
+	# Export signs Sparkle's nested helpers with Developer ID.
+	xcodebuild -exportArchive -archivePath build/Solat.xcarchive -exportPath build/export \
+		-exportOptionsPlist Config/ExportOptions.plist
 
 release: release-build
 	./Scripts/release.sh

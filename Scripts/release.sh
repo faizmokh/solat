@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 derived=build/DerivedData
-app="$derived/Build/Products/Release/Solat.app"
+app="build/export/Solat.app"
 tools="$derived/SourcePackages/artifacts/sparkle/Sparkle/bin"
 info() {
     plutil -extract "$1" raw "$app/Contents/Info.plist"
@@ -27,7 +27,10 @@ case "${1:-}" in
         : "${NOTARY_PROFILE:?Set NOTARY_PROFILE to the notarytool Keychain profile}"
         output=$(mktemp -d build/release.XXXXXX)
         ditto -c -k --keepParent "$app" "$output/submission.zip"
-        xcrun notarytool submit "$output/submission.zip" --keychain-profile "$NOTARY_PROFILE" --wait
+        xcrun notarytool submit "$output/submission.zip" --keychain-profile "$NOTARY_PROFILE" \
+            --wait --output-format json > "$output/notarization.json"
+        cat "$output/notarization.json"
+        [[ "$(plutil -extract status raw "$output/notarization.json")" == Accepted ]] || exit 1
         xcrun stapler staple "$app"
         xcrun stapler validate "$app"
         ;;

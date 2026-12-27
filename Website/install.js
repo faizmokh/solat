@@ -1,7 +1,7 @@
 // Enable each option independently once its public release is available.
 const release = {
-  downloadURL: "",
-  caskPublished: false,
+  downloadURL: "https://github.com/faizmokh/solat/releases/download/v0.1.0/Solat-0.1.0.zip",
+  caskPublished: true,
 };
 
 const downloadButton = document.querySelector(".download");

@@ -1,5 +1,5 @@
+import Foundation
 import SolatCore
-import SwiftUI
 
 /// Turns lookup and location errors into sentences that say what happened and what to do next.
 enum ErrorMessage {

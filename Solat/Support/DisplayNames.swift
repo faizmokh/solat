@@ -1,5 +1,5 @@
+import Foundation
 import SolatCore
-import SwiftUI
 
 /// Malaysia calls the prayers Subuh, Zuhur, Asar and Isyak, whatever language the Mac is in.
 enum PrayerNames {
@@ -132,14 +132,6 @@ extension AlertSound {
 }
 
 extension ScheduleSource {
-    /// The Malaysian zone of a published timetable, or `nil` for a calculated schedule.
-    var zone: TimetableZone? {
-        switch self {
-        case .calculated: nil
-        case let .bundled(_, zone, _), let .onlineEdition(_, _, zone, _), let .published(_, zone, _): zone
-        }
-    }
-
     var summary: LocalizedStringResource {
         switch self {
         case .calculated:

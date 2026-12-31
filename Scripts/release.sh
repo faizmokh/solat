@@ -73,6 +73,7 @@ cask "solat" do
   depends_on macos: :sequoia
 
   app "Solat.app"
+  binary "#{appdir}/Solat.app/Contents/MacOS/solat-cli", target: "solat"
 end
 CASK
 echo "Prepared $output for v$version"

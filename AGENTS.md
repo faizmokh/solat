@@ -6,6 +6,7 @@ Solat is a macOS SwiftUI app for Muslim prayer times. Data comes from [SolatKit]
 
 - Views and scenes go in `Solat/` (app target, synchronized folder: no project edits needed for new files). The app target defaults to `MainActor` isolation.
 - Logic, persistence and anything testable goes in `Packages/SolatCore`. Keep `SolatCore` free of SwiftUI.
+- The `solat` command-line tool is in `SolatCLI/`. Its parsing and output are in `SolatCore`. Its JSON is a public format: add fields freely, but raise `PrayerReport.currentVersion` when changing or removing one.
 - User-facing strings belong in the app target so they land in `Localizable.xcstrings`. Map SolatCore enums and errors to text in `Solat/Support/`.
 
 ## Behavior to preserve

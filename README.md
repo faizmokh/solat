@@ -31,21 +31,25 @@ Solat/                    App target: SwiftUI scenes and views only
   Features/Notch/         Optional panel around a MacBook's notch: next prayer, day timeline, prayer time
   Features/Location/      The location menu shared by both windows, and the current-location update
   Features/Notifications/ Hands prayer alerts to macOS and opens the timetable when one is clicked
-  Features/Settings/      General (method, Asr), Notifications and Location tabs
+  Features/CommandLine/   Publishes settings for the command-line tool and offers its install command
+  Features/Settings/      General (method, Asr), Notifications, Location and Advanced (command-line tool) tabs
   Resources/              Third-party notices
   Support/                Display names, error messages, formatting, preview data
+SolatCLI/                 The `solat` command-line tool, embedded in the app as Contents/MacOS/solat-cli
 Packages/SolatCore/       Domain layer, tested with Swift Testing
   PrayerPreferences       Location, method and Asr rule, mapped to SolatKit's PrayerMethod
   PrayerScheduleService   Today's schedule plus the next prayer, crossing midnight when needed
   SchedulePeriod          A week's or month's schedules at the location
   DayTimeline             A line to scale: Fajr to Isha by day, Isha to the next Fajr by night
   TimeFormat              System, 12-hour or 24-hour clock, applied to a locale
+  SharedSettings          The copy of the settings that the command-line tool reads from the app group
+  PrayerReport            The command-line tool's JSON and text output
   PrayerTimesModel        @Observable @MainActor state; reloads on prayer transitions, day/time-zone changes and wake
   PrayerAlertPlanner      Turns schedules into the coming week's alerts
   PrayerAlertScheduler    Notification preferences and permission; replans when the model reloads
   CurrentLocationProvider One-shot CoreLocation fix; coordinates never leave the Mac
   PlaceSearchModel        Search by town or city name: suggestions as you type, then the place's coordinates and time zone
-Config/Solat.entitlements App Sandbox with outgoing network and location
+Config/Solat.entitlements App Sandbox with outgoing network, location and the app group
 Solat.xctestplan          Test plan for the Solat scheme (runs SolatCoreTests)
 ```
 
@@ -83,6 +87,43 @@ Alerts are scheduled with macOS for up to 7 days (64 at most), so they arrive wh
 ### Appearance
 
 The timetable uses a standard toolbar: the window title is the week or month shown. The countdown to the next prayer is at the bottom right. The place and its JAKIM zone are at the bottom left, in a menu that can use the current location or open Location settings; the menu bar popover has the same menu. Today's row is a raised pane with larger times, and the next prayer is the only filled time. Times follow the Mac's 12- or 24-hour clock, with AM/PM on a 12-hour one; Settings → General → Display → Time format can always use either. The menu bar popover shows the same countdown beside the next prayer.
+
+## Command-line tool
+
+`solat` prints prayer times for the location, method and time format chosen in the app, so launchers such as Alfred and Raycast, and your own scripts, can use them. It looks times up itself, so Solat doesn't have to be running, but open Solat once first so it can publish its settings. The Homebrew cask installs it. Otherwise, copy the install command from Settings → Advanced.
+
+```
+solat next           # Asar 4:40 PM (1h 20m)
+solat today --json
+solat month --json
+```
+
+`solat today --json` prints:
+
+```json
+{
+  "current" : "dhuhr",
+  "location" : { "name" : "Kuala Lumpur", "timeZone" : "Asia/Kuala_Lumpur", "zone" : "WLY01" },
+  "method" : "jakim",
+  "next" : {
+    "displayTime" : "4:40 PM",
+    "id" : "asr",
+    "minutesRemaining" : 80,
+    "name" : "Asar",
+    "time" : "2026-12-28T16:40:00+08:00"
+  },
+  "today" : {
+    "date" : "2026-12-28",
+    "hijriDate" : "1448-07-18",
+    "times" : [ { "displayTime" : "6:04 AM", "id" : "fajr", "name" : "Subuh", "time" : "2026-12-28T06:04:00+08:00" } ]
+  },
+  "version" : 1
+}
+```
+
+`times` has all six entries, including `sunrise`. `next` has only the next prayer, and `month` lists its days under `days`. Use `id` in scripts, since `name` and `displayTime` follow the Mac's language and region. Fields without a value are left out: `current` between sunrise and Dhuhr, `zone` and `hijriDate` for calculated times. New fields may appear, and `version` goes up if an existing one changes. Coordinates are never printed. Errors go to standard error with a nonzero exit status.
+
+The tool isn't sandboxed and keeps its own copy of downloaded timetables in `~/Library/Caches/SolatKit`. The app stays the owner of the settings and publishes a copy to the app group `96ZJY6AYCD.com.faizmokh.Solat`. To distribute under another team, change that prefix in both entitlements files and in `SharedSettingsStore`.
 
 ## Installation and updates
 

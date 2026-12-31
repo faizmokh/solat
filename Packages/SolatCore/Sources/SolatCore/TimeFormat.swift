@@ -1,7 +1,7 @@
 import Foundation
 
 /// How prayer times show the hour: as the Mac does, or always on a 12- or 24-hour clock.
-public enum TimeFormat: String, CaseIterable, Identifiable, Sendable {
+public enum TimeFormat: String, Codable, CaseIterable, Identifiable, Sendable {
     case system, twelveHour, twentyFourHour
 
     public var id: Self {

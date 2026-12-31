@@ -1,7 +1,7 @@
 # Pinned to the same tool versions as SolatKit. Override, e.g. `make lint SWIFTLINT=swiftlint`.
 SWIFTFORMAT ?= mise x github:nicklockwood/SwiftFormat@0.63.0 -- swiftformat
 SWIFTLINT ?= mise x aqua:realm/SwiftLint@0.65.1 -- swiftlint
-SOURCES := Solat Packages/SolatCore/Package.swift Packages/SolatCore/Sources Packages/SolatCore/Tests
+SOURCES := Solat SolatCLI Packages/SolatCore/Package.swift Packages/SolatCore/Sources Packages/SolatCore/Tests
 XCODEBUILD := xcodebuild -workspace Solat.xcworkspace -scheme Solat -destination 'platform=macOS' -derivedDataPath build/DerivedData
 
 .PHONY: format lint check build test core-test clean

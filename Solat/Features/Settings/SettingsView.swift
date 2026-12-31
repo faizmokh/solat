@@ -2,7 +2,7 @@ import SolatCore
 import SwiftUI
 
 enum SettingsPane: String {
-    case general, notifications, location
+    case general, notifications, location, advanced
 }
 
 struct SettingsView: View {
@@ -18,6 +18,9 @@ struct SettingsView: View {
             }
             Tab("Location", systemImage: "location", value: SettingsPane.location) {
                 LocationSettingsView()
+            }
+            Tab("Advanced", systemImage: "gearshape.2", value: SettingsPane.advanced) {
+                AdvancedSettingsView()
             }
         }
         // Each pane is as tall as its form, so the window fits it without scrolling or empty space.

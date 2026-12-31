@@ -9,17 +9,64 @@
 /* Begin PBXBuildFile section */
 		5A0000000000000000000001 /* SolatCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5A0000000000000000000020 /* SolatCore */; };
 		5B0000000000000000000001 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 5B0000000000000000000020 /* Sparkle */; };
+		5C0000000000000000000001 /* SolatCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5C0000000000000000000020 /* SolatCore */; };
+		5C0000000000000000000005 /* solat-cli in Embed Command Line Tool */ = {isa = PBXBuildFile; fileRef = 5C0000000000000000000002 /* solat-cli */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5C0000000000000000000006 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5A000000000000000000000A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5C0000000000000000000007;
+			remoteInfo = SolatCLI;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		5C0000000000000000000009 /* Embed Command Line Tool */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 6;
+			files = (
+				5C0000000000000000000005 /* solat-cli in Embed Command Line Tool */,
+			);
+			name = "Embed Command Line Tool";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		5A0000000000000000000002 /* Solat.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Solat.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5A000000000000000000000B /* Solat.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Solat.entitlements; sourceTree = "<group>"; };
+		5C0000000000000000000002 /* solat-cli */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "solat-cli"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5C0000000000000000000011 /* SolatCLI.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SolatCLI.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		5C0000000000000000000012 /* Exceptions for "Solat" folder in "SolatCLI" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Support/DisplayNames.swift,
+				Support/ErrorMessage.swift,
+			);
+			target = 5C0000000000000000000007 /* SolatCLI */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		5A0000000000000000000003 /* Solat */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				5C0000000000000000000012 /* Exceptions for "Solat" folder in "SolatCLI" target */,
+			);
 			path = Solat;
+			sourceTree = "<group>";
+		};
+		5C0000000000000000000003 /* SolatCLI */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SolatCLI;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -34,6 +81,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5C0000000000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5C0000000000000000000001 /* SolatCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -41,6 +96,7 @@
 			isa = PBXGroup;
 			children = (
 				5A0000000000000000000003 /* Solat */,
+				5C0000000000000000000003 /* SolatCLI */,
 				5A000000000000000000000C /* Config */,
 				5A0000000000000000000006 /* Products */,
 			);
@@ -50,6 +106,7 @@
 			isa = PBXGroup;
 			children = (
 				5A0000000000000000000002 /* Solat.app */,
+				5C0000000000000000000002 /* solat-cli */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -58,6 +115,7 @@
 			isa = PBXGroup;
 			children = (
 				5A000000000000000000000B /* Solat.entitlements */,
+				5C0000000000000000000011 /* SolatCLI.entitlements */,
 			);
 			path = Config;
 			sourceTree = "<group>";
@@ -72,10 +130,12 @@
 				5A0000000000000000000008 /* Sources */,
 				5A0000000000000000000004 /* Frameworks */,
 				5A0000000000000000000009 /* Resources */,
+				5C0000000000000000000009 /* Embed Command Line Tool */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				5C0000000000000000000013 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				5A0000000000000000000003 /* Solat */,
@@ -89,6 +149,28 @@
 			productReference = 5A0000000000000000000002 /* Solat.app */;
 			productType = "com.apple.product-type.application";
 		};
+		5C0000000000000000000007 /* SolatCLI */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5C0000000000000000000010 /* Build configuration list for PBXNativeTarget "SolatCLI" */;
+			buildPhases = (
+				5C0000000000000000000008 /* Sources */,
+				5C0000000000000000000004 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5C0000000000000000000003 /* SolatCLI */,
+			);
+			name = SolatCLI;
+			packageProductDependencies = (
+				5C0000000000000000000020 /* SolatCore */,
+			);
+			productName = SolatCLI;
+			productReference = 5C0000000000000000000002 /* solat-cli */;
+			productType = "com.apple.product-type.tool";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -100,6 +182,9 @@
 				LastUpgradeCheck = 2700;
 				TargetAttributes = {
 					5A0000000000000000000007 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					5C0000000000000000000007 = {
 						CreatedOnToolsVersion = 27.0;
 					};
 				};
@@ -124,6 +209,7 @@
 			projectRoot = "";
 			targets = (
 				5A0000000000000000000007 /* Solat */,
+				5C0000000000000000000007 /* SolatCLI */,
 			);
 		};
 /* End PBXProject section */
@@ -146,7 +232,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5C0000000000000000000008 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5C0000000000000000000013 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5C0000000000000000000007 /* SolatCLI */;
+			targetProxy = 5C0000000000000000000006 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		5A0000000000000000000012 /* Debug */ = {
@@ -293,6 +394,38 @@
 			};
 			name = Release;
 		};
+		5C0000000000000000000014 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/SolatCLI.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.faizmokh.Solat.cli;
+				PRODUCT_MODULE_NAME = SolatCLI;
+				PRODUCT_NAME = "solat-cli";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		5C0000000000000000000015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/SolatCLI.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.faizmokh.Solat.cli;
+				PRODUCT_MODULE_NAME = SolatCLI;
+				PRODUCT_NAME = "solat-cli";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -310,6 +443,15 @@
 			buildConfigurations = (
 				5A0000000000000000000012 /* Debug */,
 				5A0000000000000000000013 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5C0000000000000000000010 /* Build configuration list for PBXNativeTarget "SolatCLI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5C0000000000000000000014 /* Debug */,
+				5C0000000000000000000015 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -341,6 +483,10 @@
 			productName = Sparkle;
 		};
 		5A0000000000000000000020 /* SolatCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SolatCore;
+		};
+		5C0000000000000000000020 /* SolatCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = SolatCore;
 		};

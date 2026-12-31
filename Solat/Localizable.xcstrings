@@ -219,6 +219,16 @@
         }
       }
     },
+    "Advanced" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanjutan"
+          }
+        }
+      }
+    },
     "Allow location access for Solat in System Settings > Privacy & Security > Location Services." : {
       "localizations" : {
         "ms" : {
@@ -359,12 +369,42 @@
         }
       }
     },
+    "Command Line Tool" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alat Baris Perintah"
+          }
+        }
+      }
+    },
     "Coordinates" : {
       "localizations" : {
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Koordinat"
+          }
+        }
+      }
+    },
+    "Copied" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disalin"
+          }
+        }
+      }
+    },
+    "Copy Install Command" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salin Perintah Pemasangan"
           }
         }
       }
@@ -545,6 +585,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "dalam %@"
+          }
+        }
+      }
+    },
+    "Install solat" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasang solat"
           }
         }
       }
@@ -905,6 +955,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buka Jadual Waktu"
+          }
+        }
+      }
+    },
+    "Paste the command into Terminal. Then scripts and launchers can run solat to read prayer times." : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tampal perintah ini di Terminal. Selepas itu, skrip dan pelancar boleh menjalankan solat untuk membaca waktu solat."
           }
         }
       }

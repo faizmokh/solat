@@ -51,6 +51,7 @@ struct SolatApp: App {
                 .opensTimetable(for: alertCenter)
                 .replansAlerts(with: alertScheduler)
                 .extendsNotch(with: model)
+                .publishesSettings(of: model)
         }
         .menuBarExtraStyle(.window)
 

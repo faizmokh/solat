@@ -1,5 +1,6 @@
 included:
   - Solat
+  - SolatCLI
   - Packages/SolatCore/Package.swift
   - Packages/SolatCore/Sources
   - Packages/SolatCore/Tests

@@ -7,6 +7,9 @@ struct NotchView: View {
     let actions: NotchActions
     @Environment(PrayerTimesModel.self) private var model
 
+    /// The smaller line under a headline.
+    fileprivate static let captionStyle = Color.white.opacity(0.62)
+
     var body: some View {
         let shape = NotchShape(flare: state.flare, cornerRadius: state.cornerRadius)
         content
@@ -124,18 +127,18 @@ private struct NotchAnnouncement: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
                 Text("It’s time for \(Text(prayer.prayer.title))")
-                    .font(.headline)
+                    .font(.body.weight(.semibold))
                 Text(schedule?.shortPlaceName(for: model.preferences.location) ?? model.preferences.location.name)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .font(.subheadline)
+                    .foregroundStyle(NotchView.captionStyle)
             }
             Spacer(minLength: 8)
             PrayerTimeText(time: prayer.time, timeZone: schedule?.timeZone ?? model.preferences.scheduleTimeZone)
-                .font(.headline)
+                .font(.body.weight(.semibold))
         }
         .lineLimit(1)
         .padding(.horizontal, 20)
-        .frame(height: 50)
+        .padding(.vertical, 12)
         .accessibilityElement(children: .combine)
     }
 }
@@ -151,7 +154,7 @@ private struct NotchDay: View {
             if let snapshot = model.snapshot {
                 TimelineView(.everyMinute) { tick in
                     let day = DayState(schedule: snapshot.schedule, snapshot: snapshot, now: tick.date)
-                    VStack(spacing: 8) {
+                    VStack(spacing: 12) {
                         header(day)
                         NotchTimeline(snapshot: snapshot, now: tick.date)
                     }
@@ -172,8 +175,7 @@ private struct NotchDay: View {
             }
         }
         .padding(.horizontal, 20)
-        .padding(.top, 4)
-        .padding(.bottom, 12)
+        .padding(.vertical, 16)
     }
 
     private func header(_ day: DayState) -> some View {
@@ -186,8 +188,9 @@ private struct NotchDay: View {
                 let place = day.schedule.shortPlaceName(for: model.preferences.location)
                 let date = Text(day.schedule.middayDate, format: .dayAndMonth(in: day.timeZone, abbreviated: true))
                 Text("\(Text(verbatim: place)) · \(date)")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .font(.subheadline)
+                    .monospacedDigit()
+                    .foregroundStyle(NotchView.captionStyle)
             }
             .lineLimit(1)
             Spacer(minLength: 0)
@@ -267,7 +270,7 @@ private struct NotchTimeline: View {
             Text(entry.time, format: .clockTime(in: zone))
                 .monospacedDigit()
         }
-        .font(.system(size: 11, weight: isCurrent || isNext ? .semibold : .regular))
+        .font(.subheadline.weight(isCurrent || isNext ? .semibold : .regular))
         .foregroundStyle(labelStyle(status, isNext: isNext))
         .lineLimit(1)
         .accessibilityElement(children: .ignore)

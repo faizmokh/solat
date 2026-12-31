@@ -2,8 +2,7 @@ import SolatCore
 import SwiftUI
 
 /// The main window: a week or a month of prayer times, with today marked. The window's title is the period
-/// shown, and its subtitle says the time left until the next prayer. The place is at the bottom, where it can be
-/// changed.
+/// shown. The place is at the bottom, where it can be changed, beside the time left until the next prayer.
 struct TimetableView: View {
     @Environment(PrayerTimesModel.self) private var model
     @Environment(\.calendar) private var calendar
@@ -15,7 +14,6 @@ struct TimetableView: View {
         VStack(spacing: 0) {
             PeriodScheduleView(period: period, offset: offset) { context in
                 TableLayout(context: context)
-                    .padding(.top, 4)
                     .onChange(of: context.hijriMonths, initial: true) { hijriMonths = $1 }
             }
             // Outside the schedule, so the place can still be changed when its times can't be loaded.
@@ -24,20 +22,25 @@ struct TimetableView: View {
         // The window hugs a week. A month scrolls, and the window can grow until all of it shows.
         .frame(minWidth: 660, idealWidth: 700, maxWidth: 920)
         .navigationTitle(title)
-        .modifier(CountdownSubtitle())
         .toolbar { toolbar }
         .focusedSceneValue(\.periodOffset, $offset)
         .focusedSceneValue(\.schedulePeriod, periodBinding)
     }
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .principal) {
+        ToolbarItem(placement: .primaryAction) {
             Picker("View", selection: periodBinding) {
                 Text("Week").tag(SchedulePeriod.week)
                 Text("Month").tag(SchedulePeriod.month)
             }
-            .pickerStyle(.segmented)
+            .pickerStyle(.menu)
+            .labelsHidden()
             .help("Show a Week or a Month")
+        }
+
+        // Keeps the menu and the buttons in separate groups where toolbar items share a background.
+        if #available(macOS 26, *) {
+            ToolbarSpacer(.fixed, placement: .primaryAction)
         }
 
         ToolbarItem(placement: .primaryAction) {
@@ -118,25 +121,9 @@ struct TimetableView: View {
     }
 }
 
-/// "Asr in 3h 21m" under the window's title, kept current to the minute.
-private struct CountdownSubtitle: ViewModifier {
-    @Environment(PrayerTimesModel.self) private var model
-
-    func body(content: Content) -> some View {
-        TimelineView(.everyMinute) { tick in
-            content.navigationSubtitle(subtitle(at: tick.date))
-        }
-    }
-
-    private func subtitle(at now: Date) -> Text {
-        guard let snapshot = model.snapshot else { return Text(verbatim: "") }
-        let day = DayState(schedule: snapshot.schedule, snapshot: snapshot, now: now)
-        return day.nextPrayerText ?? Text(verbatim: "")
-    }
-}
-
-/// The place the times are for, then the Hijri months the period covers when Settings asks for them.
+/// The place the times are for, the Hijri months the period covers when Settings asks for them, then the countdown.
 private struct TimetableFooter: View {
+    @Environment(PrayerTimesModel.self) private var model
     @AppStorage(DefaultsKey.showsHijriDate) private var showsHijriDate = false
     let hijriMonths: String?
 
@@ -145,16 +132,32 @@ private struct TimetableFooter: View {
             Divider()
             HStack(spacing: 12) {
                 LocationMenu(showsZone: true)
+                    // The button's own inset would put its icon right of the column above.
+                    .padding(.leading, -12)
                 if showsHijriDate, let hijriMonths {
                     Text(hijriMonths)
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                 }
+                countdown
             }
-            .padding(.leading, 4)
-            .padding(.trailing, 16)
-            .padding(.vertical, 6)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 10)
+        }
+    }
+
+    /// "Asr in 3h 21m", kept current to the minute.
+    @ViewBuilder private var countdown: some View {
+        if let snapshot = model.snapshot {
+            TimelineView(.everyMinute) { tick in
+                DayState(schedule: snapshot.schedule, snapshot: snapshot, now: tick.date).nextPrayerText
+            }
+            .font(.callout)
+            .monospacedDigit()
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .fixedSize()
         }
     }
 }

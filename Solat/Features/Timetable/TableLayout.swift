@@ -2,7 +2,7 @@ import SolatCore
 import SwiftUI
 
 /// A printed timetable: a row for each day and a column for each time, so any time is found by
-/// running down a column. Today's row has a neutral fill, and a month scrolls with a rule between weeks. The window
+/// running down a column. Today's row is a raised pane, and a month scrolls with a rule between weeks. The window
 /// can be made taller until the whole month shows.
 struct TableLayout: View {
     let context: TimetableContext
@@ -17,16 +17,15 @@ struct TableLayout: View {
         let isMonth = context.period.period == .month
         let showsHijri = showsHijriDate && context.period.schedules.contains { $0.hijri != nil }
         VStack(spacing: 0) {
-            TableRowLayout(height: 24, showsHijri: showsHijri) {
+            TableRowLayout(height: 28, showsHijri: showsHijri) {
                 Color.clear
             } hijri: {
                 Text("Hijri")
             } cell: { slot in
                 Text(slot.title)
-                    .padding(.horizontal, 6)
+                    .lineLimit(1)
             }
-            .font(.caption)
-            .foregroundStyle(.secondary)
+            .font(.subheadline.weight(.semibold))
             .accessibilityHidden(true)
 
             Divider()
@@ -53,7 +52,7 @@ struct TableLayout: View {
     }
 
     private func rows(showsHijri: Bool, isMonth: Bool) -> some View {
-        VStack(spacing: isMonth ? 0 : 2) {
+        VStack(spacing: 2) {
             ForEach(context.dates, id: \.self) { date in
                 if isMonth, context.startsWeek(date), date != context.dates.first {
                     Divider()
@@ -64,7 +63,8 @@ struct TableLayout: View {
                     .id(date)
             }
         }
-        .padding(.vertical, 4)
+        .padding(.top, 6)
+        .padding(.bottom, 8)
     }
 }
 
@@ -73,6 +73,7 @@ private struct TableRow: View {
     let date: LocalDate
     let height: CGFloat
     let showsHijri: Bool
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         let day = context.day(on: date)
@@ -81,15 +82,16 @@ private struct TableRow: View {
         let style = Date.FormatStyle(timeZone: context.timeZone)
         TableRowLayout(height: height, showsHijri: showsHijri) {
             // The locale formats each part, so the weekday's name and the day's digits follow the device.
-            VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .firstTextBaseline, spacing: 5) {
                 Text(context.midday(date), format: style.weekday(.abbreviated))
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                Text(context.midday(date), format: style.day())
-                    .font(.title3.weight(isToday ? .semibold : .regular))
-                    .monospacedDigit()
+                    .fontWeight(isToday ? .semibold : .regular)
                     .foregroundStyle(isPast ? .secondary : .primary)
+                Text(context.midday(date), format: style.day())
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
             }
+            .font(.body)
+            .lineLimit(1)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(context.midday(date), format: .dayAndMonth(in: context.timeZone)))
             .accessibilityValue(isToday ? Text("Today") : Text(verbatim: ""))
@@ -109,8 +111,9 @@ private struct TableRow: View {
         }
         .background {
             if isToday {
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(.primary.opacity(0.06))
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    // The window is white in light mode, so a white pane would not show there.
+                    .fill(colorScheme == .dark ? Color.white.opacity(0.14) : Color.black.opacity(0.05))
                     .padding(.horizontal, 6)
             }
         }
@@ -137,7 +140,8 @@ private struct TableRowLayout<Day: View, Hijri: View, Cell: View>: View {
             }
             ForEach(TimeSlot.allCases) { slot in
                 cell(slot)
-                    .frame(maxWidth: .infinity, alignment: .trailing)
+                    // The minimum keeps the columns equal when a time is wider than its share.
+                    .frame(minWidth: 0, maxWidth: .infinity)
             }
         }
         .padding(.horizontal, 16)

@@ -539,6 +539,16 @@
         }
       }
     },
+    "in %@" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dalam %@"
+          }
+        }
+      }
+    },
     "ISH" : {
       "localizations" : {
         "ms" : {
@@ -729,16 +739,6 @@
         }
       }
     },
-    "More" : {
-      "localizations" : {
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lagi"
-          }
-        }
-      }
-    },
     "Muslim World League" : {
       "localizations" : {
         "ms" : {
@@ -835,16 +835,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pemberitahuan dijadualkan sehingga seminggu lebih awal, jadi ia tetap muncul walaupun Solat tidak dibuka."
-          }
-        }
-      }
-    },
-    "now" : {
-      "localizations" : {
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "sekarang"
           }
         }
       }
@@ -1049,22 +1039,22 @@
         }
       }
     },
+    "Settings and More" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tetapan dan Lagi"
+          }
+        }
+      }
+    },
     "Settings…" : {
       "localizations" : {
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tetapan…"
-          }
-        }
-      }
-    },
-    "Settings… (⌘,)" : {
-      "localizations" : {
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tetapan… (⌘,)"
           }
         }
       }
@@ -1395,6 +1385,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Waktu untuk tarikh ini belum diterbitkan. Cuba lagi nanti, atau pilih kaedah kiraan."
+          }
+        }
+      }
+    },
+    "Timetable" : {
+      "localizations" : {
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jadual Waktu"
           }
         }
       }

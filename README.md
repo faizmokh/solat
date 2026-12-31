@@ -82,13 +82,13 @@ Alerts are scheduled with macOS for up to 7 days (64 at most), so they arrive wh
 
 ### Appearance
 
-The timetable uses a standard toolbar: the window title is the week or month shown, and its subtitle counts down to the next prayer. The place and its JAKIM zone are at the bottom left, in a menu that can use the current location or open Location settings; the menu bar popover has the same menu. Today's row has a neutral fill, and the next prayer is the only tinted time. Times follow the Mac's 12- or 24-hour clock, with AM/PM on a 12-hour one; Settings → General → Display → Time format can always use either. The menu bar popover leads with the same countdown.
+The timetable uses a standard toolbar: the window title is the week or month shown. The countdown to the next prayer is at the bottom right. The place and its JAKIM zone are at the bottom left, in a menu that can use the current location or open Location settings; the menu bar popover has the same menu. Today's row is a raised pane with larger times, and the next prayer is the only filled time. Times follow the Mac's 12- or 24-hour clock, with AM/PM on a 12-hour one; Settings → General → Display → Time format can always use either. The menu bar popover shows the same countdown beside the next prayer.
 
 ## Installation and updates
 
 After the first public release and tap update, install on macOS 15 or later with
 `brew install --cask faizmokh/tap/solat`. Release builds offer **Check for Updates…**
-in the Solat menu and in the menu bar item's More menu. Sparkle asks about automatic
+in the Solat menu and in the menu bar item's Settings and More menu. Sparkle asks about automatic
 checks. To upgrade through Homebrew, run `brew upgrade --cask --greedy faizmokh/tap/solat`.
 Debug builds skip the updater.
 

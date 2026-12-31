@@ -25,6 +25,27 @@ extension FormatStyle where Self == Date.FormatStyle {
     }
 }
 
+/// A prayer time split into its digits and its AM or PM, as ``prayerTime(in:)`` writes them.
+struct PrayerTimeParts {
+    let digits: String
+    /// "AM" or "PM" in the locale's wording, or nil on the 24-hour clock.
+    let dayPeriod: String?
+    /// Some languages, such as Korean, write it before the digits.
+    let isDayPeriodFirst: Bool
+
+    init(_ time: Date, in timeZone: TimeZone, locale: Locale) {
+        let text = Date.FormatStyle.prayerTime(in: timeZone).locale(locale).attributedStyle.format(time)
+        let period = text.runs.first { $0.dateField == .amPM }?.range
+        var digits = text
+        if let period {
+            digits.removeSubrange(period)
+        }
+        self.digits = String(digits.characters).trimmingCharacters(in: .whitespaces)
+        dayPeriod = period.map { String(text[$0].characters) }
+        isDayPeriodFirst = period?.lowerBound == text.startIndex
+    }
+}
+
 extension View {
     /// Shows the dates and times in this view in the prayer location's time zone, on the 12- or 24-hour clock chosen
     /// in Settings.

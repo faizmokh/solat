@@ -86,6 +86,40 @@ struct PrayerTimeText: View {
     }
 }
 
+/// A prayer time with its AM or PM as a small suffix, such as "4:41" followed by "PM". On the 24-hour clock there is
+/// no suffix. The digits take the font around them.
+struct SuffixedTimeText: View {
+    let time: Date
+    let timeZone: TimeZone
+    var suffixOpacity = 1.0
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        let parts = PrayerTimeParts(time, in: timeZone, locale: locale)
+        HStack(alignment: .firstTextBaseline, spacing: 2) {
+            if parts.isDayPeriodFirst {
+                dayPeriod(parts)
+            }
+            Text(verbatim: parts.digits)
+                .monospacedDigit()
+            if !parts.isDayPeriodFirst {
+                dayPeriod(parts)
+            }
+        }
+        .lineLimit(1)
+        .fixedSize()
+    }
+
+    @ViewBuilder
+    private func dayPeriod(_ parts: PrayerTimeParts) -> some View {
+        if let dayPeriod = parts.dayPeriod {
+            Text(verbatim: dayPeriod)
+                .font(.caption2.weight(.medium))
+                .opacity(suffixOpacity)
+        }
+    }
+}
+
 // MARK: - Loading
 
 /// Shows today's schedule from the model, or loads another day's on demand.

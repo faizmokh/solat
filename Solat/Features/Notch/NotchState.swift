@@ -50,7 +50,7 @@ final class NotchState {
         case .resting:
             CGSize(width: housing.width + 2 * Self.wingWidth, height: housing.height)
         case .expanded:
-            CGSize(width: max(housing.width + 2 * Self.wingWidth, 420), height: housing.height + 144)
+            CGSize(width: max(housing.width + 2 * Self.wingWidth, 420), height: housing.height + 152)
         case .announcing:
             CGSize(width: max(housing.width + 2 * Self.wingWidth, 330), height: housing.height + 56)
         }

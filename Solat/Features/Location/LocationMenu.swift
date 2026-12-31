@@ -7,16 +7,24 @@ struct LocationMenu: View {
     @Environment(LocationUpdater.self) private var updater
     @Environment(\.openSettings) private var openSettings
     @AppStorage(DefaultsKey.settingsPane) private var settingsPane = SettingsPane.general
-    /// Adds the JAKIM zone after the place, where there is room for both.
+    /// Adds an icon and the JAKIM zone, where there is room for them. Without them the place is plain secondary text.
     var showsZone = false
 
     var body: some View {
         // The button hugs its name at the leading edge, and only truncates when the name can't fit.
         ViewThatFits(in: .horizontal) {
-            menu.fixedSize()
-            menu
+            styledMenu.fixedSize()
+            styledMenu
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder private var styledMenu: some View {
+        if showsZone {
+            menu.buttonStyle(.accessoryBar)
+        } else {
+            menu.buttonStyle(.plain).menuIndicator(.hidden)
+        }
     }
 
     private var menu: some View {
@@ -36,20 +44,36 @@ struct LocationMenu: View {
                 Text(verbatim: fullName)
             }
         } label: {
+            label
+        }
+        .menuStyle(.button)
+        .help("Change Location")
+        .accessibilityLabel(Text("Location"))
+        .accessibilityValue(Text(verbatim: fullName))
+    }
+
+    @ViewBuilder private var label: some View {
+        if showsZone {
             Label {
-                Text(verbatim: showsZone ? fullName : shortName)
-                    .lineLimit(1)
-                    .truncationMode(.tail)
+                name(fullName)
             } icon: {
                 Image(systemName: updater.isLocating ? "location.magnifyingglass" : "location.circle.fill")
             }
             .labelStyle(.titleAndIcon)
+        } else {
+            name(shortName)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 4)
+                .padding(.vertical, 3)
+                .contentShape(.rect)
         }
-        .menuStyle(.button)
-        .buttonStyle(.accessoryBar)
-        .help("Change Location")
-        .accessibilityLabel(Text("Location"))
-        .accessibilityValue(Text(verbatim: fullName))
+    }
+
+    private func name(_ name: String) -> some View {
+        Text(verbatim: name)
+            .lineLimit(1)
+            .truncationMode(.tail)
     }
 
     private var fullName: String {

@@ -1,7 +1,7 @@
 import SolatCore
 import SwiftUI
 
-/// The window shown from the menu bar: the time left until the next prayer, then today's or tomorrow's schedule.
+/// The window shown from the menu bar: today's schedule, where the next prayer says how long is left, or tomorrow's.
 struct MenuBarContentView: View {
     @Environment(PrayerTimesModel.self) private var model
     @Environment(\.openWindow) private var openWindow
@@ -12,7 +12,7 @@ struct MenuBarContentView: View {
         VStack(spacing: 0) {
             header
                 .padding(.horizontal, 16)
-                .padding(.top, 12)
+                .padding(.top, 16)
                 .padding(.bottom, 8)
 
             DayScheduleView(offset: offset, isCompact: true) { day in
@@ -22,8 +22,8 @@ struct MenuBarContentView: View {
 
             footer
                 .padding(.horizontal, 12)
-                .padding(.top, 10)
-                .padding(.bottom, 12)
+                .padding(.top, 12)
+                .padding(.bottom, 14)
         }
         .frame(width: 300)
         .onDisappear { offset = 0 }
@@ -33,65 +33,63 @@ struct MenuBarContentView: View {
 
     private var header: some View {
         let zone = model.snapshot?.schedule.timeZone ?? model.preferences.scheduleTimeZone
-        let date = Text(model.midday(daysFromToday: offset), format: .dayAndMonth(in: zone, abbreviated: true))
-        return VStack(alignment: .leading, spacing: 2) {
-            HStack(alignment: .firstTextBaseline) {
-                date
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                Spacer(minLength: 8)
-                Button(offset == 0 ? "Tomorrow" : "Today") {
-                    offset = 1 - offset
-                }
-                .buttonStyle(.accessoryBar)
-                .controlSize(.small)
-            }
-            headline
-                .font(.title2.weight(.semibold))
+        return HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text(model.midday(daysFromToday: offset), format: .dayAndMonth(in: zone, abbreviated: true))
                 .monospacedDigit()
-                .lineLimit(1)
                 .accessibilityAddTraits(.isHeader)
+            Spacer(minLength: 0)
+            dayButton
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .font(.subheadline)
+        .foregroundStyle(.secondary)
+        .lineLimit(1)
     }
 
-    /// "Asr in 3h 21m" for today, kept current to the minute. Tomorrow has no countdown of its own.
-    @ViewBuilder private var headline: some View {
-        if offset == 1 {
-            Text("Tomorrow")
-        } else if let snapshot = model.snapshot {
-            TimelineView(.everyMinute) { tick in
-                DayState(schedule: snapshot.schedule, snapshot: snapshot, now: tick.date).nextPrayerText
+    /// "Tomorrow ›", or "‹ Today" to come back.
+    private var dayButton: some View {
+        Button {
+            offset = 1 - offset
+        } label: {
+            HStack(spacing: 3) {
+                if offset == 0 {
+                    Text("Tomorrow")
+                    Text(verbatim: "›")
+                } else {
+                    Text(verbatim: "‹")
+                    Text("Today")
+                }
             }
+            .contentShape(.rect)
         }
+        .buttonStyle(.plain)
+        .accessibilityLabel(offset == 0 ? Text("Tomorrow") : Text("Today"))
     }
 
     private var footer: some View {
         HStack(spacing: 4) {
             LocationMenu()
-                .padding(.leading, -8)
 
             Button {
                 openWindow(id: WindowID.main)
                 NSApp.activate()
             } label: {
-                Label("Open Timetable", systemImage: "calendar")
+                Text("Timetable")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 3)
+                    .contentShape(.rect)
             }
-            .labelStyle(.iconOnly)
-            .buttonStyle(.accessoryBar)
+            .buttonStyle(.plain)
             .help("Open Timetable")
             .keyboardShortcut("o")
 
-            SettingsLink {
-                Label("Settings…", systemImage: "gearshape")
-            }
-            .labelStyle(.iconOnly)
-            .buttonStyle(.accessoryBar)
-            .help("Settings… (⌘,)")
-            .keyboardShortcut(",")
-
             Menu {
+                SettingsLink {
+                    Text("Settings…")
+                }
+                .keyboardShortcut(",")
+                Divider()
                 #if !DEBUG
                     UpdateButton()
                     Divider()
@@ -99,13 +97,19 @@ struct MenuBarContentView: View {
                 Button("Quit Solat") { NSApp.terminate(nil) }
                     .keyboardShortcut("q")
             } label: {
-                Label("More", systemImage: "ellipsis.circle")
+                Label("Settings and More", systemImage: "ellipsis.circle")
+                    .labelStyle(.iconOnly)
+                    .imageScale(.large)
+                    .foregroundStyle(.secondary)
+                    .frame(width: 24, height: 24)
+                    .contentShape(.rect)
             }
-            .labelStyle(.iconOnly)
-            .menuStyle(.borderlessButton)
+            .menuStyle(.button)
+            .buttonStyle(.plain)
             .menuIndicator(.hidden)
             .fixedSize()
-            .help("More")
+            .help("Settings and More")
+            .accessibilityLabel(Text("Settings and More"))
         }
     }
 }
